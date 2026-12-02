@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SIMAKSI Pendakian - Pendaftaran Online</title>
+  <style>
+    /* Reset & basic */
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#94a3b8;--glass: rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial; margin:0; background:linear-gradient(180deg,#071029 0%, #081226 60%); color:#e6eef6; padding:24px}
+    .container{max-width:1100px;margin:0 auto}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+    .logo{width:64px;height:64px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700}
+    h1{margin:0;font-size:1.4rem}
+    p.lead{margin:6px 0 0;color:var(--muted)}
+
+    /* layout */
+    .grid{display:grid;grid-template-columns:1fr 420px;gap:20px}
+    @media (max-width:900px){.grid{grid-template-columns:1fr}}
+
+    /* card */
+    .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+
+    form .row{display:flex;gap:10px}
+    form label{font-size:0.85rem;color:var(--muted);display:block;margin-bottom:6px}
+    input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:var(--glass);color:inherit}
+    textarea{min-height:90px}
+    .field{margin-bottom:12px}
+
+    .muted{color:var(--muted);font-size:0.9rem}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;border:none;background:var(--accent);color:#042028;font-weight:700;cursor:pointer}
+    .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    /* right column */
+    .summary h3{margin-top:0}
+    .summary .line{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,0.03)}
+    .map{height:240px;border-radius:8px;overflow:hidden;background:#021022}
+
+    /* small helpers */
+    .flex{display:flex;gap:10px;align-items:center}
+    .badge{padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.03);font-weight:600}
+    .success{color:#10b981}
+    .error{color:#fb7185}
+
+    footer{margin-top:18px;text-align:center;color:var(--muted);font-size:0.9rem}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">SM</div>
+      <div>
+        <h1>SIMAKSI Pendakian — Pendaftaran Online</h1>
+        <p class="lead">Daftarkan pendakian, bayar, dan dapatkan bukti pendaftaran secara instan.</p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- form -->
+      <section class="card">
+        <h2>Form Pendaftaran</h2>
+        <p class="muted">Isikan data peserta dengan lengkap.</p>
+
+        <form id="regForm">
+          <div class="field">
+            <label for="nama">Nama Lengkap</label>
+            <input id="nama" name="nama" required />
+          </div>
+          <div class="row">
+            <div class="field" style="flex:1">
+              <label for="nik">NIK / KTP</label>
+              <input id="nik" name="nik" inputmode="numeric" minlength="6" required />
+            </div>
+            <div class="field" style="width:160px">
+              <label for="hp">No. HP</label>
+              <input id="hp" name="hp" inputmode="tel" required />
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field" style="flex:1">
+              <label for="email">Email (opsional)</label>
+              <input id="email" name="email" type="email" />
+            </div>
+            <div class="field" style="width:160px">
+              <label for="peserta">Jumlah Peserta</label>
+              <input id="peserta" name="peserta" type="number" min="1" value="1" required />
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field" style="flex:1">
+              <label for="gunung">Pilih Gunung</label>
+              <select id="gunung" name="gunung" required>
+                <option value="">-- Pilih --</option>
+                <option value="Semeru">Gunung Semeru</option>
+                <option value="Bromo">Gunung Bromo</option>
+                <option value="Merapi">Gunung Merapi</option>
+                <option value="Rinjani">Gunung Rinjani</option>
+              </select>
+            </div>
+            <div class="field" style="width:180px">
+              <label for="jalur">Jalur</label>
+              <select id="jalur" name="jalur" required>
+                <option value="">-- Pilih Jalur --</option>
+                <option value="Utama">Utama</option>
+                <option value="Alternatif">Alternatif</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field" style="flex:1">
+              <label for="tanggal">Tanggal Pendakian</label>
+              <input id="tanggal" name="tanggal" type="date" required />
+            </div>
+            <div class="field" style="width:160px">
+              <label for="tiket">Jenis Tiket</label>
+              <select id="tiket" name="tiket">
+                <option value="Reguler">Reguler - Rp 25.000</option>
+                <option value="Pelajar">Pelajar - Rp 15.000</option>
+                <option value="Lokal">Lokal - Rp 10.000</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="catatan">Catatan / Kebutuhan Khusus (opsional)</label>
+            <textarea id="catatan" name="catatan" placeholder="misal: ingin ranger, alergi, kebutuhan obat"></textarea>
+          </div>
+
+          <div class="field">
+            <label>Metode Pembayaran </label>
+            <div class="flex">
+              <button type="button" class="btn" onclick="mockPay('va')">Bayar via VA</button>
+              <button type="button" class="btn secondary" onclick="mockPay('cod')">Bayar di Loket</button>
+            </div>
+            <p id="payNote" class="muted">Pilih metode pembayaran, lalu tekan Simpan Pendaftaran untuk menyelesaikan.</p>
+          </div>
+
+          <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+            <button type="submit" class="btn">Simpan Pendaftaran</button>
+            <button type="button" class="btn secondary" onclick="resetForm()">Reset</button>
+            <span id="formMsg" style="margin-left:auto;color:var(--muted)"></span>
+          </div>
+        </form>
+
+      </section>
+
+      <!-- right column -->
+      <aside class="card summary">
+        <h3>Ringkasan & Bukti</h3>
+        <div class="line"><div>Booking ID</div><div id="bookingId">—</div></div>
+        <div class="line"><div>Nama</div><div id="sNama">—</div></div>
+        <div class="line"><div>Gunung</div><div id="sGunung">—</div></div>
+        <div class="line"><div>Tanggal</div><div id="sTanggal">—</div></div>
+        <div class="line"><div>Peserta</div><div id="sPeserta">—</div></div>
+        <div class="line"><div>Total Biaya</div><div id="sTotal">—</div></div>
+
+        <div style="margin-top:12px">
+          <button class="btn" id="downloadBtn" onclick="downloadReceipt()" disabled>Download Bukti (Print)</button>
+          <button class="btn secondary" id="exportJson" onclick="exportJSON()" style="margin-left:8px" disabled>Ekspor JSON</button>
+        </div>
+
+        <hr style="margin:14px 0;border:none;border-top:1px solid rgba(255,255,255,0.03)" />
+        <h4>Peta Pendakian</h4>
+        <p class="muted">Peta sederhana untuk bantuan orientasi. Untuk produksi, ganti iframe dengan API peta (Leaflet/Mapbox) dan koordinat dinamis.</p>
+        <div class="map" id="mapWrap">
+          <!-- default embedded map, berubah saat pilih gunung -->
+          <iframe id="mapFrame" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63315.57351234567!2d112.2760!3d-8.1633!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd6297f6c5b0c1b%3A0x1234567890abcdef!2sGunung%20Bromo!5e0!3m2!1sid!2sid!4v1600000000000" width="100%" height="240" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+
+        <div style="margin-top:12px;font-size:0.95rem">
+          <strong>Catatan penting:</strong>
+          <ul class="muted">
+            <li>Tiket yang hangus tidak dapat ditukar kembali.</li>
+            <li>Pastikan anda sudah berada di basecamp pendakian sehari sebelum observasi dimulai.</li>
+            <li>Pastikan izin pendakian dan kuota terkonfirmasi oleh pengelola gunung sebelum berangkat.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="muted">Hak cipta &copy; Dibuat Oleh Kelompok 5 Assesment 1 Design Thinking </footer>
+  </div>
+
+  <script>
+    // Simple client-side logic: hitung biaya, validasi, simpan ke localStorage, buat bukti cetak
+
+    const hargaTiket = { 'Reguler': 25000, 'Pelajar': 15000, 'Lokal': 10000 };
+    let selectedPayment = null;
+
+    const form = document.getElementById('regForm');
+    const bookingIdEl = document.getElementById('bookingId');
+    const sNama = document.getElementById('sNama');
+    const sGunung = document.getElementById('sGunung');
+    const sTanggal = document.getElementById('sTanggal');
+    const sPeserta = document.getElementById('sPeserta');
+    const sTotal = document.getElementById('sTotal');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const exportJson = document.getElementById('exportJson');
+    const mapFrame = document.getElementById('mapFrame');
+    const formMsg = document.getElementById('formMsg');
+
+    // update map when gunung change
+    document.getElementById('gunung').addEventListener('change', (e)=>{
+      const g = e.target.value;
+      // basic coordinates for embedded google maps (examples)
+      const coords = {
+        'Semeru': 'https://www.google.com/maps?q=Gunung+Semeru&output=embed',
+        'Bromo': 'https://www.google.com/maps?q=Gunung+Bromo&output=embed',
+        'Merapi': 'https://www.google.com/maps?q=Gunung+Merapi&output=embed',
+        'Rinjani': 'https://www.google.com/maps?q=Gunung+Rinjani&output=embed'
+      };
+      mapFrame.src = coords[g] || 'https://www.google.com/maps?q=Gunung+Bromo&output=embed';
+    });
+
+    function mockPay(method){
+      selectedPayment = method;
+      const payNote = document.getElementById('payNote');
+      if(method==='va') payNote.textContent = 'Metode: Virtual Account (demo). Setelah "Simpan Pendaftaran" akan muncul nomor VA simulasi.';
+      else payNote.textContent = 'Metode: Bayar di Loket. Bayar saat tiba di pos registrasi.';
+    }
+
+    form.addEventListener('submit', (ev)=>{
+      ev.preventDefault();
+      submitForm();
+    });
+
+    function submitForm(){
+      const data = {
+        nama: document.getElementById('nama').value.trim(),
+        nik: document.getElementById('nik').value.trim(),
+        hp: document.getElementById('hp').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        peserta: parseInt(document.getElementById('peserta').value,10) || 1,
+        gunung: document.getElementById('gunung').value,
+        jalur: document.getElementById('jalur').value,
+        tanggal: document.getElementById('tanggal').value,
+        tiket: document.getElementById('tiket').value,
+        catatan: document.getElementById('catatan').value.trim(),
+        metode: selectedPayment || 'belum dipilih'
+      };
+
+      // simple validations
+      if(!data.nama || !data.nik || !data.hp || !data.gunung || !data.jalur || !data.tanggal){
+        formMsg.textContent = 'Lengkapi semua field yang wajib.'; formMsg.className='error';
+        return;
+      }
+      // tanggal minimal hari ini
+      const selectedDate = new Date(data.tanggal);
+      const today = new Date(); today.setHours(0,0,0,0);
+      if(selectedDate < today){ formMsg.textContent = 'Tanggal pendakian tidak boleh di masa lalu.'; formMsg.className='error'; return; }
+
+      // generate booking id
+      const id = 'SM' + Date.now().toString().slice(-8);
+      data.bookingId = id;
+
+      // total biaya
+      const unit = hargaTiket[data.tiket] || 0;
+      data.total = unit * data.peserta;
+
+      // simulate payment details for VA
+      if(data.metode==='va'){
+        data.payment = { type:'VA', vaNumber: 'VA' + Math.floor(10000000 + Math.random()*89999999) };
+      } else {
+        data.payment = { type: data.metode };
+      }
+
+      // save to localStorage (demo)
+      const db = JSON.parse(localStorage.getItem('simaksi_db')||'[]');
+      db.push(data);
+      localStorage.setItem('simaksi_db', JSON.stringify(db, null, 2));
+
+      // update UI
+      bookingIdEl.textContent = data.bookingId;
+      sNama.textContent = data.nama;
+      sGunung.textContent = data.gunung + ' ('+ data.jalur +')';
+      sTanggal.textContent = data.tanggal;
+      sPeserta.textContent = data.peserta + ' orang';
+      sTotal.textContent = 'Rp ' + numberWithCommas(data.total);
+      downloadBtn.disabled = false; exportJson.disabled = false;
+      formMsg.textContent = 'Pendaftaran berhasil disimpan (lokal). Simpan bukti atau ekspor JSON.'; formMsg.className='success';
+
+      // small UX: scroll to summary
+      bookingIdEl.scrollIntoView({behavior:'smooth'});
+    }
+
+    function numberWithCommas(x){ return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+
+    function downloadReceipt(){
+      const db = JSON.parse(localStorage.getItem('simaksi_db')||'[]');
+      if(!db.length) return alert('Belum ada bukti pendaftaran.');
+      const last = db[db.length-1];
+      const receipt = `<!doctype html><html><head><meta charset=\"utf-8\"><title>Bukti Pendaftaran ${last.bookingId}</title><style>body{font-family:Arial;padding:24px;color:#111}h2{margin-top:0}</style></head><body><h2>Bukti Pendaftaran SIMAKSI</h2><p><strong>Booking ID:</strong> ${last.bookingId}</p><p><strong>Nama:</strong> ${last.nama}</p><p><strong>Gunung:</strong> ${last.gunung} (${last.jalur})</p><p><strong>Tanggal:</strong> ${last.tanggal}</p><p><strong>Peserta:</strong> ${last.peserta} orang</p><p><strong>Total:</strong> Rp ${numberWithCommas(last.total)}</p><p><strong>Metode Pembayaran:</strong> ${last.payment.type}${last.payment.vaNumber? ' - VA: '+last.payment.vaNumber : ''}</p><hr><p>Silakan cetak bukti ini dan bawa saat registrasi di pos pendakian.</p></body></html>`;
+      const w = window.open('', '_blank');
+      w.document.write(receipt);
+      w.document.close();
+      w.focus();
+      // user can print
+    }
+
+    function exportJSON(){
+      const db = JSON.parse(localStorage.getItem('simaksi_db')||'[]');
+      const blob = new Blob([JSON.stringify(db, null, 2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'simaksi_pendaftaran_'+ Date.now() +'.json';
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    }
+
+    function resetForm(){
+      form.reset(); selectedPayment = null; document.getElementById('payNote').textContent = 'Pilih metode pembayaran, lalu tekan Simpan Pendaftaran untuk menyelesaikan.'; formMsg.textContent = '';
+    }
+
+    // on load: try to prefill from last entry
+    (function prefill(){
+      const db = JSON.parse(localStorage.getItem('simaksi_db')||'[]');
+      if(db.length){
+        const last = db[db.length-1];
+        bookingIdEl.textContent = last.bookingId || '—';
+        sNama.textContent = last.nama || '—';
+        sGunung.textContent = last.gunung? last.gunung+' ('+last.jalur+')' : '—';
+        sTanggal.textContent = last.tanggal || '—';
+        sPeserta.textContent = last.peserta? last.peserta+' orang' : '—';
+        sTotal.textContent = last.total? 'Rp '+numberWithCommas(last.total) : '—';
+        downloadBtn.disabled = false; exportJson.disabled = false;
+      }
+    })();
+
+  </script>
+</body>
+</html>
